@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 interface ButtonProps {
   variant?: "primary" | "secondary" | "wa";
+  size?: "md" | "sm";
   href: string;
   children: ReactNode;
   className?: string;
@@ -13,8 +14,14 @@ const variantStyles = {
   wa: "bg-pine text-white hover:bg-pine/90",
 } as const;
 
+const sizeStyles = {
+  md: "px-6 py-3 text-sm",
+  sm: "px-4 py-2 text-xs",
+} as const;
+
 export default function Button({
   variant = "primary",
+  size = "md",
   href,
   children,
   className = "",
@@ -22,7 +29,7 @@ export default function Button({
   return (
     <a
       href={href}
-      className={`inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors ${variantStyles[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}
     >
       {children}
     </a>
