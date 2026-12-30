@@ -5,7 +5,7 @@
 - Primary: `#2F5D3A` (hijau hutan) — heading, navbar, CTA sekunder
 - Accent: `#E9B44C` (kuning gandum) — CTA utama (Lihat Katalog, Chat WhatsApp)
 - Background: `#FAF7EF` (krem gandum) — Surface: `#FFFFFF` — Border: `#E6E0D2`
-- Text: `#22301F` (hijau gelap) — muted: `#6B7A64`
+- Text: `#22301F` (hijau gelap) — muted: `#5A6954` (moss, lolos WCAG AA di cream/putih) — muted di footer gelap: `#CFCFC5` (mist)
 - Feedback: success `#2F7D4F` — error `#B3452E`
 - Dark mode tokens: tidak ada di v1 (landing statis terang)
 - Radius: kartu 12px, tombol pill (999px); shadow lembut `0 2px 8px rgba(34,48,31,.08)`

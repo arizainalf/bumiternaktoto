@@ -26,9 +26,11 @@ export default function Button({
   children,
   className = "",
 }: ButtonProps) {
+  const external = href.startsWith("http");
   return (
     <a
       href={href}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className={`inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}
     >
       {children}

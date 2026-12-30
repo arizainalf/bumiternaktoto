@@ -20,9 +20,9 @@ export default function Footer() {
             <h3 className="text-sm font-semibold uppercase tracking-wide">
               Kontak
             </h3>
-            <ul className="mt-4 space-y-2 text-sm text-moss">
+            <ul className="mt-4 space-y-2 text-sm text-mist">
               <li>WhatsApp: {site.waDisplay}</li>
-              <li>Email: halo@bumiternaktoto.id (placeholder)</li>
+              <li>Email: {site.email}</li>
             </ul>
             <Button
               variant="wa"
@@ -37,7 +37,7 @@ export default function Footer() {
             <h3 className="text-sm font-semibold uppercase tracking-wide">
               Lokasi &amp; Jam
             </h3>
-            <ul className="mt-4 space-y-2 text-sm text-moss">
+            <ul className="mt-4 space-y-2 text-sm text-mist">
               <li>{site.location}</li>
               <li>{site.hours}</li>
             </ul>

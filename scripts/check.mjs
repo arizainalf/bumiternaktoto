@@ -1,5 +1,6 @@
 // Check kontrak helpers (Task 2 plan). Jalankan: npm run check
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 const { waLink, formatRupiah, filterCatalog } = await import(
   "../node_modules/.cache/helpers.mjs"
@@ -39,6 +40,50 @@ assert.equal(
   filterCatalog(catalog, "semua").length,
   6,
   "filter 'semua' harus mengembalikan seluruh katalog (6 item)",
+);
+
+// ---- Kontras WCAG AA (temuan final review) — token dibaca langsung dari CSS tema
+const lin = (c) => {
+  c /= 255;
+  return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+};
+const luminance = (hex) => {
+  const n = parseInt(hex.slice(1), 16);
+  return (
+    0.2126 * lin((n >> 16) & 255) +
+    0.7152 * lin((n >> 8) & 255) +
+    0.0722 * lin(n & 255)
+  );
+};
+const contrast = (fg, bg) => {
+  const a = luminance(fg);
+  const b = luminance(bg);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+};
+const css = readFileSync(
+  new URL("../src/styles/index.css", import.meta.url),
+  "utf8",
+);
+const token = (name) =>
+  css.match(new RegExp(`--color-${name}:\\s*(#[0-9a-fA-F]{6})`))?.[1];
+const moss = token("moss");
+const mist = token("mist");
+assert.ok(moss, "token --color-moss harus ada di src/styles/index.css");
+assert.ok(
+  mist,
+  "token --color-mist harus ada di src/styles/index.css (muted teks di footer gelap)",
+);
+assert.ok(
+  contrast(moss, "#FAF7EF") >= 4.5,
+  `muted moss (${moss}) di atas cream harus >= 4.5:1 (WCAG AA)`,
+);
+assert.ok(
+  contrast(moss, "#FFFFFF") >= 4.5,
+  `muted moss (${moss}) di atas surface putih harus >= 4.5:1 (WCAG AA)`,
+);
+assert.ok(
+  contrast(mist, "#22301F") >= 4.5,
+  `muted footer mist (${mist}) di atas ink harus >= 4.5:1 (WCAG AA)`,
 );
 
 console.log("check: semua assert lolos");
