@@ -1,5 +1,7 @@
 import Catalog from "./components/sections/Catalog";
 import Faq from "./components/sections/Faq";
+import FloatingWa from "./components/sections/FloatingWa";
+import Footer from "./components/sections/Footer";
 import Header from "./components/sections/Header";
 import Hero from "./components/sections/Hero";
 import HowItWorks from "./components/sections/HowItWorks";
@@ -18,6 +20,8 @@ export default function App() {
         <Testimonials />
         <Faq />
       </main>
+      <Footer />
+      <FloatingWa />
     </div>
   );
 }
